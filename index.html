@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luca Cutillo | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://assets.incode.it/gsap-business/minified/SplitText.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: 'Jost', sans-serif;
+            margin: 0;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Sezione iniziale col mio nome: ci metto il padding-top per staccarlo dalla nav */
+        .intro-section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 150px; 
+            box-sizing: border-box;
+        }
+
+        .bottone-menu {
+            border: 2px solid #000000;
+            border-radius: 50px;
+            padding: 8px 25px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: white;
+        }
+
+        .bottone-menu.attivo {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .bottone-menu:hover {
+            transform: scale(1.1);
+            opacity: 0.5;
+        }
+
+        .titolo-principale {
+            font-size: 13vw; 
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.8;
+            letter-spacing: -5px;
+            text-align: center;
+        }
+
+        .project-card {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border: 2px solid #000000;
+            background-color: #000000; 
+        }
+
+        .project-label {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            font-weight: 900;
+            text-transform: uppercase;
+            z-index: 20;
+            color: black;
+            background: white;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease;
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0; 
+            z-index: 15;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover .project-img {
+            opacity: 0.3;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .overlay-name {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 8vw;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="flex justify-between items-center px-10 py-8 fixed w-full z-50 bg-white/90 backdrop-blur-sm">
+        <div>
+            <div class="bottone-menu attivo" id="btn-all" onclick="filtraProgetti('all')">All</div>
+        </div>
+        <div class="flex gap-4">
+            <div class="bottone-menu" id="btn-branding" onclick="filtraProgetti('branding')">Branding</div>
+            <div class="bottone-menu" id="btn-ui" onclick="filtraProgetti('ui')">UI/UX</div>
+            <div class="bottone-menu" onclick="document.getElementById('moodboard-section').scrollIntoView()">Moodboard</div>
+        </div>
+    </nav>
+    <section class="intro-section">
+        <h1 id="titolo-nome" class="titolo-principale whitespace-nowrap">CUTILLO LUCA</h1>
+    </section>
+
+    <section id="moodboard-section" class="container mx-auto px-6 py-20 bg-white">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            
+            <div class="project-card item rounded overflow-hidden" data-categoria="branding">
+                <span class="project-label">Project 01</span>
+                <img src="https://picsum.photos/800/800?random=1" class="project-img cursor-pointer grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="project-overlay">
+                    <span class="overlay-name">Visual Identity</span>
+                </div>
+            </div>
+
+            <div class="project-card item rounded overflow-hidden" data-categoria="branding">
+                <span class="project-label">Project 02</span>
+                <img src="https://picsum.photos/800/800?random=2" class="project-img cursor-pointer grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="project-overlay">
+                    <span class="overlay-name">Poster Design</span>
+                </div>
+            </div>
+
+            <div class="project-card item rounded overflow-hidden" data-categoria="ui">
+                <span class="project-label">Project 03</span>
+                <img src="https://picsum.photos/800/800?random=3" class="project-img cursor-pointer grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="project-overlay">
+                    <span class="overlay-name">Typography Art</span>
+                </div>
+            </div>
+
+            <div class="project-card item rounded overflow-hidden" data-categoria="ui">
+                <span class="project-label">Project 04</span>
+                <img src="https://picsum.photos/800/800?random=4" class="project-img cursor-pointer grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="project-overlay">
+                    <span class="overlay-name">UI / UX Concept</span>
+                </div>
+            </div>
+
+            <div class="project-card item rounded overflow-hidden" data-categoria="branding">
+                <span class="project-label">Project 05</span>
+                <img src="https://picsum.photos/800/800?random=5" class="project-img cursor-pointer grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="project-overlay">
+                    <span class="overlay-name">Editorial Layout</span>
+                </div>
+            </div>
+
+            <div class="project-card item rounded overflow-hidden" data-categoria="branding">
+                <span class="project-label">Project 06</span>
+                <img src="https://picsum.photos/800/800?random=6" class="project-img cursor-pointer grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="project-overlay">
+                    <span class="overlay-name">Logo Branding</span>
+                </div>
+            </div>
+
+            <div class="project-card item rounded overflow-hidden" data-categoria="ui">
+                <span class="project-label">Project 07</span>
+                <img src="https://picsum.photos/800/800?random=7" class="project-img cursor-pointer grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="project-overlay">
+                    <span class="overlay-name">App Interface</span>
+                </div>
+            </div>
+
+            <div class="project-card item rounded overflow-hidden" data-categoria="ui">
+                <span class="project-label">Project 08</span>
+                <img src="https://picsum.photos/800/800?random=8" class="project-img cursor-pointer grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="project-overlay">
+                    <span class="overlay-name">Color Theory</span>
+                </div>
+            </div>
+
+            <div class="project-card item rounded overflow-hidden" data-categoria="ui">
+                <span class="project-label">Project 09</span>
+                <img src="https://picsum.photos/800/800?random=9" class="project-img cursor-pointer grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="project-overlay">
+                    <span class="overlay-name">Motion Graphics</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="py-60 flex flex-col items-center justify-center relative overflow-hidden bg-gray-50">
+        <div id="footer-text-wrap" class="text-center mb-20">
+            <div id="graphic-title" class="footer-text">Graphic Design</div>
+            <div id="multi-title" class="footer-text">Multimedia</div>
+        </div>
+        <button onclick="window.scrollTo(0,0)" class="bottone-menu">
+            ↑ Torna in alto
+        </button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
